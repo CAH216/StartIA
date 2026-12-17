@@ -170,12 +170,6 @@ export default function DemoPage() {
             <div>
               <h1 className="text-2xl font-black mb-3" style={{ color: text }}>{title}</h1>
               <div className="flex flex-wrap items-center gap-4 mb-4">
-                <span className="flex items-center gap-1 text-sm font-medium" style={{ color: '#f59e0b' }}>
-                  <Star size={14} fill="#f59e0b" /> {f.rating}
-                </span>
-                <span className="flex items-center gap-1 text-sm" style={{ color: muted }}>
-                  <Users size={13} /> {f.enrollments} {enrollLabel}
-                </span>
                 <span className="flex items-center gap-1 text-sm" style={{ color: muted }}>
                   <Clock size={13} /> {durationLabel} : {f.duration}
                 </span>
