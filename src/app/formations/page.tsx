@@ -182,9 +182,6 @@ function FormationModal({
             <div className="flex-1 min-w-0">
               <p className="text-sm font-bold" style={{ color: 'var(--text-primary)' }}>{f.formateurName}</p>
               <div className="flex items-center gap-3 text-xs" style={{ color: 'var(--text-muted)' }}>
-                <span><Eye size={10} className="inline mr-0.5"/>{f.views.toLocaleString('fr-FR')} vues</span>
-                <span><Users size={10} className="inline mr-0.5"/>{f.enrollments} inscrits</span>
-                <span><Star size={10} className="inline mr-0.5"/>{f.rating}/5</span>
               </div>
             </div>
             {isPro && (
@@ -364,8 +361,6 @@ function FormationCard({ f, onClick }: { f: Formation; onClick: () => void }) {
             </p>
           </div>
           <div className="flex items-center gap-2 text-[10px]" style={{ color: 'var(--text-muted)' }}>
-            <span><Eye size={9} className="inline mr-0.5"/>{f.views > 1000 ? `${(f.views/1000).toFixed(1)}k` : f.views}</span>
-            <span><Users size={9} className="inline mr-0.5"/>{f.enrollments}</span>
             <ChevronRight size={13} style={{ color: 'var(--text-muted)' }}/>
           </div>
         </div>

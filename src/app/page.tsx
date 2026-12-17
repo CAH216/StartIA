@@ -89,7 +89,6 @@ function Topnav() {
   const links = [
     { label: t('nav_formations_link'), href: '#formations' },
     { label: t('nav_integration_link'), href: '#integration' },
-    { label: t('nav_temoignages'), href: '#temoignages' },
     { label: t('nav_how_it_works'), href: '#steps' },
     { label: t('nav_pricing'), href: '/pricing' },
   ];
@@ -255,25 +254,6 @@ function Hero() {
             <Play size={15}/> {t('cta_demo')}
           </Link>
         </div>
-
-        {/* Stats */}
-        <div className="flex items-center justify-center gap-8 sm:gap-16 flex-wrap">
-          {[
-            { value:200, suffix:'+', label: t('land_stat1') },
-            { value:50,  suffix:'+', label: t('land_stat2') },
-            { value:97,  suffix:'%', label: t('land_stat3') },
-          ].map(({ value, suffix, label }) => (
-            <div key={label} className="text-center">
-              <p className="text-3xl font-black" style={{
-                background:'linear-gradient(135deg,#34d399,#22d3ee)',
-                WebkitBackgroundClip:'text', WebkitTextFillColor:'transparent', backgroundClip:'text'
-              }}>
-                <Counter target={value} suffix={suffix}/>
-              </p>
-              <p className="text-xs mt-1" style={{ color: statLabel }}>{label}</p>
-            </div>
-          ))}
-        </div>
       </div>
 
       <a href="#problem" className="absolute bottom-7 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-40 hover:opacity-70 transition-opacity">
@@ -285,28 +265,6 @@ function Hero() {
         @keyframes blobFloat { 0%,100%{transform:translate(0,0)scale(1)} 50%{transform:translate(18px,-18px)scale(1.04)} }
         @keyframes bounce    { 0%,100%{transform:translateY(0)} 50%{transform:translateY(5px)} }
       `}</style>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════════════
-   3. SOCIAL PROOF BAR
-══════════════════════════════════════════════════════ */
-function ProofBar() {
-  const { t } = useLanguage();
-  const items = ['Construction Dupont', 'TechServices Montréal', 'Industries Laval', 'RH Consilium', 'Agence NovaBuild', 'Groupe Élaïs'];
-  return (
-    <section style={{ background: S.elevated, borderTop: '1px solid var(--border)', borderBottom: '1px solid var(--border)' }}>
-      <div className="max-w-6xl mx-auto px-5 py-6">
-        <div className="flex items-center gap-8 flex-wrap justify-center">
-          <p className="text-xs font-semibold uppercase tracking-widest flex-shrink-0" style={{ color: S.muted }}>{t('proof_trust')}</p>
-          <div className="flex items-center gap-6 flex-wrap justify-center">
-            {items.map((name) => (
-              <span key={name} className="text-sm font-bold opacity-30 hover:opacity-70 transition-opacity" style={{ color: S.text }}>{name}</span>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
@@ -359,8 +317,8 @@ function Problem() {
 function Solution() {
   const { t, lang } = useLanguage();
   const p1Features = lang === 'en'
-    ? ['50+ expert courses with integrated player', 'AI-personalised path in 4 questions', 'Downloadable certificates at each step', 'Lifetime access · Continuous updates']
-    : ['50+ formations expertes avec player intégré', 'Parcours personnalisé par IA en 4 questions', 'Certificats téléchargeables à chaque étape', 'Accès à vie · Mises à jour continues'];
+    ? ['Expert courses with an integrated player', 'AI-personalised path in 4 questions', 'Downloadable certificates at each step', 'Lifetime access · Continuous updates']
+    : ['Formations expertes avec player intégré', 'Parcours personnalisé par IA en 4 questions', 'Certificats téléchargeables à chaque étape', 'Accès à vie · Mises à jour continues'];
   const p2Features = lang === 'en'
     ? ['On-site process analysis', 'Personalised implementation plan delivered', 'Team training and support', '30-day follow-up and adjustments']
     : ["Analyse de vos processus sur site", "Plan d'implémentation personnalisé livré", "Accompagnement et formation de votre équipe", "Suivi et ajustements sur 30 jours"];
@@ -529,14 +487,6 @@ function IntegrationSpotlight() {
             <div className="rounded-3xl overflow-hidden shadow-2xl" style={{ boxShadow: '0 24px 60px rgba(139,92,246,0.18)' }}>
               <Image src="/integration-team.png" alt={t('integ_badge')} width={600} height={420} className="w-full h-full object-cover" />
             </div>
-            <div className="absolute -bottom-5 -left-5 px-5 py-3.5 rounded-2xl flex items-center gap-3 shadow-xl"
-              style={{ background: S.surface, border: '1px solid var(--border)' }}>
-              <div className="text-2xl">📈</div>
-              <div>
-                <p className="font-black text-lg" style={{ color: '#059669' }}>+48%</p>
-                <p className="text-xs" style={{ color: S.muted }}>{t('integ_productivity')}</p>
-              </div>
-            </div>
           </div>
         </FadeUp>
       </div>
@@ -552,73 +502,6 @@ function IntegrationSpotlight() {
           </div>
         ))}
       </FadeUp>
-    </section>
-  );
-}
-
-/* ══════════════════════════════════════════════════════
-   8. TESTIMONIALS
-══════════════════════════════════════════════════════ */
-function Testimonials() {
-  const { t, lang } = useLanguage();
-  const testimonials = lang === 'en' ? [
-    { name: 'Marie-Ève Tremblay', role: 'Operations Director · Industries Laval', quote: 'In 3 weeks, our team automated 60% of billing. The ROI was evident from the first month.', stars: 5, avatar: 'MT' },
-    { name: 'Jean-Philippe Côté', role: 'CEO · Group Construction JP', quote: "The video courses are of exceptional quality. And the team that came to us transformed how we manage quotes.", stars: 5, avatar: 'JC' },
-    { name: 'Sophie Beaudet', role: 'HR Manager · TechServices Mtl', quote: "The personalised AI path was perfectly adapted to our level. We weren't lost from the start — we really progressed.", stars: 5, avatar: 'SB' },
-  ] : [
-    { name: 'Marie-Ève Tremblay', role: 'Directrice Opérations · Industries Laval', quote: 'En 3 semaines, notre équipe a automatisé 60% de la facturation. Le ROI était évident dès le premier mois.', stars: 5, avatar: 'MT' },
-    { name: 'Jean-Philippe Côté', role: 'PDG · Groupe Construction JP', quote: "Les formations vidéo sont d'une qualité exceptionnelle. Et l'équipe qui est venue chez nous a transformé notre façon de gérer les soumissions.", stars: 5, avatar: 'JC' },
-    { name: 'Sophie Beaudet', role: 'RH Manager · TechServices Mtl', quote: "Le parcours IA personnalisé était parfaitement adapté à notre niveau. On n'était pas perdus dès le départ — on progressait vraiment.", stars: 5, avatar: 'SB' },
-  ];
-  const stats = lang === 'en' ? [
-    { icon: BarChart3, value: '48%', label: 'Operational time reduction', color: '#059669' },
-    { icon: TrendingUp, value: '3.2×', label: 'Average ROI at 6 months', color: '#059669' },
-    { icon: Users, value: '200+', label: 'Companies supported', color: '#8b5cf6' },
-    { icon: Award, value: '4.9/5', label: 'Satisfaction score', color: '#f59e0b' },
-  ] : [
-    { icon: BarChart3, value: '48%', label: 'Réduction temps opérationnel', color: '#059669' },
-    { icon: TrendingUp, value: '3.2×', label: 'ROI moyen à 6 mois', color: '#059669' },
-    { icon: Users, value: '200+', label: 'Entreprises accompagnées', color: '#8b5cf6' },
-    { icon: Award, value: '4.9/5', label: 'Note de satisfaction', color: '#f59e0b' },
-  ];
-  return (
-    <section id="temoignages" className="py-28 px-5" style={{ background: S.base }}>
-      <div className="max-w-6xl mx-auto">
-        <FadeUp className="text-center mb-14">
-          <span className="inline-block text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4" style={{ background: 'color-mix(in srgb,#f59e0b 10%,transparent)', color: '#f59e0b', border: '1px solid color-mix(in srgb,#f59e0b 22%,transparent)' }}>{t('test_badge')}</span>
-          <h2 className="text-4xl sm:text-5xl font-black" style={{ color: S.text }}>{t('test_h2')}</h2>
-          <p className="text-lg mt-3" style={{ color: S.muted }}>{t('test_sub')}</p>
-        </FadeUp>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-          {testimonials.map(({ name, role, quote, stars, avatar }, i) => (
-            <FadeUp key={name} delay={i * 120}>
-              <div className="flex flex-col p-6 rounded-2xl h-full" style={{ background: S.surface, border: '1px solid var(--border)', boxShadow: '0 2px 16px rgba(0,0,0,0.05)' }}>
-                <div className="flex gap-0.5 mb-4">
-                  {Array(stars).fill(0).map((_, j) => <Star key={j} size={13} fill="#f59e0b" style={{ color: '#f59e0b' }} />)}
-                </div>
-                <p className="text-sm leading-relaxed flex-1 mb-5" style={{ color: S.muted }}>&ldquo;{quote}&rdquo;</p>
-                <div className="flex items-center gap-3 pt-4" style={{ borderTop: '1px solid var(--border)' }}>
-                  <div className="w-9 h-9 rounded-full flex items-center justify-center text-xs font-black text-white flex-shrink-0" style={{ background: 'linear-gradient(135deg,#059669,#8b5cf6)' }}>{avatar}</div>
-                  <div>
-                    <p className="text-sm font-bold" style={{ color: S.text }}>{name}</p>
-                    <p className="text-xs" style={{ color: S.muted }}>{role}</p>
-                  </div>
-                </div>
-              </div>
-            </FadeUp>
-          ))}
-        </div>
-
-        <FadeUp delay={200} className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4">
-          {stats.map(({ icon: Icon, value, label, color }) => (
-            <div key={label} className="p-5 rounded-2xl text-center" style={{ background: S.surface, border: '1px solid var(--border)' }}>
-              <Icon size={18} className="mx-auto mb-2" style={{ color }} />
-              <p className="text-2xl font-black" style={{ color: S.text }}>{value}</p>
-              <p className="text-xs mt-0.5" style={{ color: S.muted }}>{label}</p>
-            </div>
-          ))}
-        </FadeUp>
-      </div>
     </section>
   );
 }
@@ -713,12 +596,10 @@ export default function LandingPage() {
     <div style={{ background: S.base }}>
       <Topnav />
       <Hero />
-      <ProofBar />
       <Problem />
       <Solution />
       <HowItWorks />
       <IntegrationSpotlight />
-      <Testimonials />
       <NewsletterBanner />
       <CtaFinal />
       <Footer />

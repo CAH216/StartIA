@@ -94,8 +94,8 @@ export default function DemoPage() {
   const learnsLabel       = lang === 'en' ? "What you'll learn" : "Ce que vous allez apprendre";
   const ctaTitle          = lang === 'en' ? 'Liked it? Keep learning.' : 'Vous avez aimé ? Continuez à apprendre.';
   const ctaBody           = lang === 'en'
-    ? '50+ expert courses on AI. Start free, no credit card needed.'
-    : '50+ formations expertes sur l\'IA. Commencez gratuitement, sans carte de crédit.';
+    ? 'Expert courses on AI. Start free, no credit card needed.'
+    : 'Des formations expertes sur l\'IA. Commencez gratuitement, sans carte de crédit.';
   const ctaBtn            = lang === 'en' ? 'Create my free account' : 'Créer mon compte gratuit';
   const seeCatalogLabel   = lang === 'en' ? 'See all courses' : 'Voir toutes les formations';
   const freeChaptersLabel = lang === 'en' ? 'Free chapters' : 'Chapitres gratuits';
@@ -324,8 +324,8 @@ export default function DemoPage() {
             </h2>
             <p className="text-sm mb-6 max-w-md mx-auto" style={{ color: muted }}>
               {lang === 'en'
-                ? '50+ courses, a personalised AI path and certificates. Create your account in 30 seconds.'
-                : '50+ formations, un parcours IA personnalisé et des certificats. Créez votre compte en 30 secondes.'}
+                ? 'Courses, a personalised AI path and certificates. Create your account in 30 seconds.'
+                : 'Des formations, un parcours IA personnalisé et des certificats. Créez votre compte en 30 secondes.'}
             </p>
             <Link
               href="/auth/register"

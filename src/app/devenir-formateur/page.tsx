@@ -8,7 +8,7 @@ import {
 } from 'lucide-react';
 
 const PERKS = [
-    { icon: Users, title: '200+ apprenants actifs', desc: 'Accès immédiat à notre base d\'étudiants engagés' },
+    { icon: Users, title: 'Accès aux apprenants', desc: 'Vos formations sont proposées à tous les membres de la plateforme' },
     { icon: Zap, title: '70% de vos revenus', desc: 'Vous recevez 70% de chaque vente à votre prix normal' },
     { icon: Globe, title: 'Visibilité maximale', desc: 'Newsletter hebdomadaire et mise en avant dans le catalogue' },
     { icon: Star, title: 'Support de production', desc: 'Notre équipe vous aide à structurer votre contenu' },

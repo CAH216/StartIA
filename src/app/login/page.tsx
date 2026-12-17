@@ -89,17 +89,6 @@ export default function LoginPage() {
           </ul>
         </div>
 
-        {/* Social proof */}
-        <div className="relative flex items-center gap-2 text-xs text-indigo-300">
-          <div className="flex -space-x-1.5">
-            {['#8b5cf6', '#3b82f6', '#06b6d4', '#10b981'].map((c, i) => (
-              <div key={i} className="w-7 h-7 rounded-full border-2 border-indigo-900 flex items-center justify-center text-white font-bold text-[9px]" style={{ background: c }}>
-                {['M', 'J', 'S', 'A'][i]}
-              </div>
-            ))}
-          </div>
-          200+ professionnels formés ce mois
-        </div>
       </div>
 
       {/* ── Right — Login form ─────────────────────────────────── */}

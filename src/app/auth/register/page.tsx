@@ -80,7 +80,7 @@ export default function AuthRegister() {
             </span>
           </h2>
           <p className="text-indigo-200 text-sm leading-relaxed mb-8">
-            Rejoignez 200+ professionnels qui utilisent StratIA pour accélérer leur maîtrise de l&apos;IA. Résultats dès la première semaine.
+            Accélérez votre maîtrise de l&apos;IA avec StratIA. Résultats dès la première semaine.
           </p>
           <ul className="space-y-2.5">
             {BENEFITS.map(b => (
@@ -92,16 +92,6 @@ export default function AuthRegister() {
           </ul>
         </div>
 
-        <div className="relative flex items-center gap-2 text-xs text-indigo-300">
-          <div className="flex -space-x-1.5">
-            {['#8b5cf6', '#3b82f6', '#06b6d4', '#10b981'].map((c, i) => (
-              <div key={i} className="w-7 h-7 rounded-full border-2 border-indigo-900 flex items-center justify-center text-white font-bold text-[9px]" style={{ background: c }}>
-                {['M', 'J', 'S', 'A'][i]}
-              </div>
-            ))}
-          </div>
-          200+ membres actifs ce mois
-        </div>
       </div>
 
       {/* ── Right — form ───────────────────────────────────── */}

@@ -30,11 +30,6 @@ const TOUR: { id: string; emoji: string; fr: string; en: string }[] = [
     fr: "Si vous êtes une **entreprise**, nous allons plus loin : notre équipe vient chez vous, analyse vos processus, et vous livre un **plan d'intégration de l'intelligence artificielle** sur mesure.",
     en: "If you are a **business**, we go further: our team comes to you, analyses your processes, and delivers a **bespoke artificial intelligence integration plan**.",
   },
-  {
-    id: 'temoignages', emoji: '❤️',
-    fr: "**200+ professionnels** ont déjà transformé leur façon de travailler avec nous — avec un ROI moyen de **×3,2 en 6 mois**.",
-    en: "**200+ professionals** have already transformed the way they work with us — with an average ROI of **×3.2 in 6 months**.",
-  },
 ];
 
 /* ─── Typewriter sur texte markdown brut ── */

@@ -46,7 +46,7 @@ export default function NewsletterBanner() {
                 </h2>
                 <p className="text-base leading-relaxed mb-8 max-w-xl mx-auto" style={{ color: 'var(--text-secondary)' }}>
                     Chaque semaine : l&apos;outil IA du moment, un cas client concret, les évolutions de ChatGPT / Claude / Gemini
-                    et leur impact pour votre entreprise. <strong style={{ color: 'var(--text-primary)' }}>200+ dirigeants et managers</strong> déjà abonnés.
+                    et leur impact pour votre entreprise.
                 </p>
 
                 {status === 'success' ? (

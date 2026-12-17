@@ -236,10 +236,6 @@ export default function DocumentsPage() {
               <p className="font-black text-sm" style={{ color: 'var(--text-primary)' }}>Votre prochaine étape avec StratIA</p>
               <p className="text-xs" style={{ color: 'var(--text-secondary)' }}>Formations personnalisées selon votre profil — en 4 questions</p>
             </div>
-            <div className="ml-auto flex items-center gap-1">
-              {[...Array(5)].map((_, i) => <Star key={i} size={11} style={{ color: '#f59e0b' }} fill="#f59e0b" />)}
-              <span className="text-xs ml-1" style={{ color: 'var(--text-muted)' }}>4.9/5</span>
-            </div>
           </div>
 
           <div className="p-6" style={{ background: 'var(--bg-surface)' }}>
